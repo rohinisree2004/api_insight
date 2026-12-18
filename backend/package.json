@@ -1,0 +1,23 @@
+{
+  "name": "api-insight-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend server for API Insight (Express + MongoDB/Mongoose)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "ajv": "^8.21.0",
+    "axios": "^1.23.0",
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.9.5",
+    "node-cron": "^4.7.0"
+  }
+}
