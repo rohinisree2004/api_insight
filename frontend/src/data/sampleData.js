@@ -1,0 +1,166 @@
+// Temporary Phase 1 sample data.
+// Will be replaced by real backend API calls in Phases 3–12.
+
+export const sampleSummary = {
+  totalEndpoints: 6,
+  healthyEndpoints: 4,
+  failingEndpoints: 2,
+  openIncidents: 2,
+  avgResponseMs: 248,
+  anomaliesLast24h: 1,
+};
+
+export const sampleProjects = [
+  {
+    id: 'proj-1',
+    name: 'E-Commerce Core APIs',
+    description: 'Checkout, catalog, and inventory microservices.',
+    endpointCount: 3,
+    createdAt: '2026-12-20',
+  },
+  {
+    id: 'proj-2',
+    name: 'Student Portal Backend',
+    description: 'Authentication, grades, and attendance endpoints.',
+    endpointCount: 2,
+    createdAt: '2026-12-24',
+  },
+  {
+    id: 'proj-3',
+    name: 'Weather & Geo Services',
+    description: 'External third-party REST APIs monitored for latency.',
+    endpointCount: 1,
+    createdAt: '2026-12-27',
+  },
+];
+
+export const sampleEndpoints = [
+  {
+    id: 'ep-1',
+    project: 'E-Commerce Core APIs',
+    name: 'Get Product Catalog',
+    method: 'GET',
+    url: 'https://api.example.com/v1/products',
+    expectedStatus: 200,
+    interval: 'Every 5 min',
+    enabled: true,
+    lastStatus: 200,
+    lastLatencyMs: 142,
+    schemaStatus: 'Pass',
+    health: 'Healthy',
+  },
+  {
+    id: 'ep-2',
+    project: 'E-Commerce Core APIs',
+    name: 'Create Order',
+    method: 'POST',
+    url: 'https://api.example.com/v1/orders',
+    expectedStatus: 201,
+    interval: 'Every 5 min',
+    enabled: true,
+    lastStatus: 502,
+    lastLatencyMs: 890,
+    schemaStatus: 'Fail',
+    health: 'Failing',
+  },
+  {
+    id: 'ep-3',
+    project: 'Student Portal Backend',
+    name: 'Fetch Student Profile',
+    method: 'GET',
+    url: 'https://portal.example.edu/api/profile',
+    expectedStatus: 200,
+    interval: 'Every 10 min',
+    enabled: true,
+    lastStatus: 200,
+    lastLatencyMs: 195,
+    schemaStatus: 'Pass',
+    health: 'Healthy',
+  },
+  {
+    id: 'ep-4',
+    project: 'Weather & Geo Services',
+    name: 'Current Forecast',
+    method: 'GET',
+    url: 'https://weather.example.org/current',
+    expectedStatus: 200,
+    interval: 'Every 15 min',
+    enabled: false,
+    lastStatus: 200,
+    lastLatencyMs: 164,
+    schemaStatus: 'Pass',
+    health: 'Paused',
+  },
+];
+
+export const sampleLogs = [
+  {
+    id: 'log-1',
+    timestamp: '2026-12-29 14:30:00',
+    endpoint: 'Get Product Catalog',
+    method: 'GET',
+    status: 200,
+    durationMs: 142,
+    schema: 'Pass',
+    mlFlag: 'Normal',
+    result: 'Success',
+  },
+  {
+    id: 'log-2',
+    timestamp: '2026-12-29 14:25:00',
+    endpoint: 'Create Order',
+    method: 'POST',
+    status: 502,
+    durationMs: 890,
+    schema: 'Fail (Missing orderId)',
+    mlFlag: 'Anomaly (-1)',
+    result: 'Failed',
+  },
+  {
+    id: 'log-3',
+    timestamp: '2026-12-29 14:20:00',
+    endpoint: 'Fetch Student Profile',
+    method: 'GET',
+    status: 200,
+    durationMs: 195,
+    schema: 'Pass',
+    mlFlag: 'Normal',
+    result: 'Success',
+  },
+  {
+    id: 'log-4',
+    timestamp: '2026-12-29 14:15:00',
+    endpoint: 'Get Product Catalog',
+    method: 'GET',
+    status: 200,
+    durationMs: 412,
+    schema: 'Pass',
+    mlFlag: 'Normal',
+    result: 'Slow',
+  },
+];
+
+export const sampleIncidents = [
+  {
+    id: 'inc-101',
+    endpoint: 'Create Order',
+    category: 'Unexpected Status (502)',
+    status: 'Open',
+    occurrences: 4,
+    firstSeen: '2026-12-29 14:10:00',
+    lastSeen: '2026-12-29 14:25:00',
+    aiSummary:
+      'AI Suggestion (Sample): Upstream payment gateway returned 502 Bad Gateway with elevated latency (890 ms). Check upstream health and timeout settings.',
+  },
+  {
+    id: 'inc-102',
+    endpoint: 'Get Product Catalog',
+    category: 'Slow Response',
+    status: 'Acknowledged',
+    occurrences: 2,
+    firstSeen: '2026-12-29 13:50:00',
+    lastSeen: '2026-12-29 14:15:00',
+    aiSummary:
+      'AI Suggestion (Sample): Response time spiked above 400 ms twice. Verify database query indexing or cache hit rate.',
+  },
+];
